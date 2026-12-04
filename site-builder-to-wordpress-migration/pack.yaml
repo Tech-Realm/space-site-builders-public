@@ -1,0 +1,27 @@
+name: site-builder-to-wordpress-migration
+version: 1.0.0
+category: build
+summary: "Migrate a Squarespace/Wix/Webflow site to WordPress (or WordPress out) without losing URLs"
+needs: {env: [OLD_URLS_FILE, NEW_SITE_URL], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own written spec and code (Tech-Realm / Waleed); generic how-to with placeholders, no private data"
+status: untested
+public_candidate: true
+routes:
+  - id: self-hosted
+    cost: local
+    needs: {env: [OLD_URLS_FILE, NEW_SITE_URL], tools: [python3]}
+    note: "follow spec/SPEC.md with code/ on our own machines (Mac / homelab / VPS). Cost: free (our machines)"
+level: L0
+outcome_id: "site-builder-to-wordpress-migration"
+outcome: "Migrate a Squarespace/Wix/Webflow site to WordPress (or WordPress out) without losing URLs"
+inputs: "see spec/SPEC.md Steps"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+evidence: "none yet"
+compatibility: "macOS 15+ (author machine); others untested"
+paid_required: false
+own_route: self-hosted
+authored_by: agent:content

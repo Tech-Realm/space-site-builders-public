@@ -1,0 +1,9 @@
+id: site-builders-public
+title: "Site builders (public packs)"
+category: build
+category_title: "Build"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the site-builders space: 1 complete public packs."
+license: MIT
+env: [NEW_SITE_URL, OLD_URLS_FILE, SITE_DOMAIN, SITE_URL]

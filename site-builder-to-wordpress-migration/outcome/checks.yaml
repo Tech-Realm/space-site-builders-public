@@ -1,0 +1,16 @@
+checks:
+  - name: scripts-compile
+    run: "python3 -m py_compile code/crawl_urls.py code/check_urls.py"
+    expect_exit: 0
+    timeout: 60
+  - name: crawl-fixture
+    run: "cd outcome/fixtures/site && (python3 -m http.server 8763 >/dev/null 2>&1 & echo $! > /tmp/lp-sb-srv.pid; sleep 1; python3 ../../../code/crawl_urls.py http://127.0.0.1:8763/ ; kill $(cat /tmp/lp-sb-srv.pid))"
+    expect_exit: 0
+    expect_stdout: "127.0.0.1:8763"
+    timeout: 30
+  - name: urls-on-new-site
+    run: "python3 code/check_urls.py \"$OLD_URLS_FILE\" \"$NEW_SITE_URL\""
+    expect_exit: 0
+    timeout: 300
+    needs_env: [OLD_URLS_FILE, NEW_SITE_URL]
+    network: true
