@@ -12,7 +12,7 @@ routes:
   - id: self-hosted
     cost: local
     needs: {env: [OLD_URLS_FILE, NEW_SITE_URL], tools: [python3]}
-    note: "follow spec/SPEC.md with code/ on our own machines (Mac / homelab / VPS). Cost: free (our machines)"
+    note: "follow spec/SPEC.md with code/ on our own machines (Mac / our own hardware / global compute). Cost: free (our machines)"
 level: L0
 outcome_id: "site-builder-to-wordpress-migration"
 outcome: "Migrate a Squarespace/Wix/Webflow site to WordPress (or WordPress out) without losing URLs"
